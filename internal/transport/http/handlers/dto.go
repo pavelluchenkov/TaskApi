@@ -7,9 +7,11 @@ import (
 )
 
 type taskMutationDTO struct {
-	Title       string            `json:"title"`
-	Description string            `json:"description"`
-	Status      taskdomain.Status `json:"status"`
+	Title       string                     `json:"title"`
+	Description string                     `json:"description"`
+	Status      taskdomain.Status          `json:"status"`
+	ScheduledAt time.Time                  `json:"scheduled_at"`
+	Recurrence  *taskdomain.RecurrenceRule `json:"recurrence,omitempty"`
 }
 
 type taskDTO struct {
@@ -17,6 +19,8 @@ type taskDTO struct {
 	Title       string            `json:"title"`
 	Description string            `json:"description"`
 	Status      taskdomain.Status `json:"status"`
+	ScheduledAt time.Time         `json:"scheduled_at"`
+	ParentID    *int64            `json:"parent_id,omitempty"`
 	CreatedAt   time.Time         `json:"created_at"`
 	UpdatedAt   time.Time         `json:"updated_at"`
 }
@@ -27,6 +31,8 @@ func newTaskDTO(task *taskdomain.Task) taskDTO {
 		Title:       task.Title,
 		Description: task.Description,
 		Status:      task.Status,
+		ScheduledAt: task.ScheduledAt,
+		ParentID:    task.ParentID,
 		CreatedAt:   task.CreatedAt,
 		UpdatedAt:   task.UpdatedAt,
 	}
